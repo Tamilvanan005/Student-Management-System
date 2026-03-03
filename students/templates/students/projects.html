@@ -1,0 +1,34 @@
+{% extends 'students/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>GitHub Projects for {{ username }}</h2>
+    <form method="get" class="d-flex">
+        <input type="text" name="username" value="{{ username }}" class="form-control me-2" placeholder="GitHub username">
+        <button class="btn btn-outline-secondary" type="submit">Load</button>
+    </form>
+</div>
+
+{% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+<div class="row">
+    {% for repo in repos %}
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title"><a href="{{ repo.html_url }}" target="_blank">{{ repo.name }}</a></h5>
+                <p class="card-text">{{ repo.description }}</p>
+                <p class="card-text"><small class="text-muted">⭐ {{ repo.stargazers_count }} • {{ repo.language }}</small></p>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <p>No repositories found.</p>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
